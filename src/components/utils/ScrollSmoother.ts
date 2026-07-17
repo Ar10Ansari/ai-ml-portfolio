@@ -2,19 +2,22 @@ import Lenis from "lenis";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { gsap } from "gsap";
 
+export interface ScrollSmootherOptions {
+  wrapper: string;
+  content: string;
+  smooth?: number;
+  speed?: number;
+  effects?: boolean;
+  autoResize?: boolean;
+  ignoreMobileResize?: boolean;
+}
+
 export class ScrollSmoother {
   lenis: Lenis;
   private _paused = false;
+  private _rafUpdate?: (time: number) => void;
 
-  constructor(options: {
-    wrapper: string;
-    content: string;
-    smooth?: number;
-    speed?: number;
-    effects?: boolean;
-    autoResize?: boolean;
-    ignoreMobileResize?: boolean;
-  }) {
+  constructor(options: ScrollSmootherOptions) {
     // ScrollSmoother creates a smooth-scrolling instance using Lenis
     this.lenis = new Lenis({
       lerp: options.smooth ? 0.1 / (options.smooth * 0.5) : 0.1,
@@ -34,14 +37,14 @@ export class ScrollSmoother {
     gsap.ticker.add(rafUpdate);
 
     // Store custom rafUpdate function to remove it later on kill
-    (this as any)._rafUpdate = rafUpdate;
+    this._rafUpdate = rafUpdate;
   }
 
-  static create(options: any) {
+  static create(options: ScrollSmootherOptions) {
     return new ScrollSmoother(options);
   }
 
-  static refresh(_force?: boolean) {
+  static refresh() {
     ScrollTrigger.refresh();
   }
 
@@ -54,7 +57,7 @@ export class ScrollSmoother {
     return window.scrollY || document.documentElement.scrollTop;
   }
 
-  scrollTo(target: any, smooth?: boolean, _position?: string) {
+  scrollTo(target: string | number | HTMLElement, smooth?: boolean) {
     this.lenis.scrollTo(target, {
       immediate: !smooth,
       duration: smooth ? 1.2 : 0,
@@ -76,8 +79,8 @@ export class ScrollSmoother {
   }
 
   kill() {
-    if ((this as any)._rafUpdate) {
-      gsap.ticker.remove((this as any)._rafUpdate);
+    if (this._rafUpdate) {
+      gsap.ticker.remove(this._rafUpdate);
     }
     this.lenis.destroy();
   }

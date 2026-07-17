@@ -101,3 +101,29 @@ div.resume-button span {
     margin-top: -1.5px;
   }
 }
+
+@media only screen and (max-width: 768px) {
+  .resume-button {
+    transform: none !important;
+    position: fixed;
+    right: 15px;
+    bottom: 20px;
+    font-size: 13px;
+    line-height: 13px;
+    color: #eae5ec;
+    background: rgba(11, 8, 12, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  div.resume-button span {
+    font-size: 15px;
+    margin-top: 0;
+  }
+}

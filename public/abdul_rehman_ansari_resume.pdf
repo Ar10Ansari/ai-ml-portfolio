@@ -1,0 +1,61 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 300 >>
+stream
+BT
+/F1 18 Tf
+50 720 Td
+(ABDUL REHMAN ANSARI) Tj
+/F1 12 Tf
+0 -30 Td
+(AI & Machine Learning Engineer | Lucknow, India) Tj
+0 -20 Td
+(Email: abdul.professional10@gmail.com | Phone: +91 7081805701) Tj
+0 -20 Td
+(GitHub: github.com/Ar10Ansari | LinkedIn: linkedin.com/in/abdul-rehmanansari/) Tj
+0 -40 Td
+(EXPERIENCE:) Tj
+0 -20 Td
+(- AI/ML Research & Development) Tj
+0 -15 Td
+(  Designed Enterprise Multi-Agent Research Platforms and Hybrid RAG Systems.) Tj
+0 -35 Td
+(EDUCATION:) Tj
+0 -20 Td
+(- Bachelor of Science in Computer Science - Savitribai Phule Pune University (2024)) Tj
+0 -35 Td
+(PROJECTS:) Tj
+0 -20 Td
+(- Enterprise Multi-Agent AI Research Platform) Tj
+0 -15 Td
+(- Enterprise RAG Knowledge Platform) Tj
+0 -15 Td
+(- Enterprise AI Medical Diagnosis System) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000244 00000 n 
+0000000595 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+678
+%%EOF

@@ -3,63 +3,42 @@ import WorkImage from "./WorkImage";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useState } from "react";
+import { projectsData, ProjectData } from "../data/projects";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const projects = [
-  {
-    name: "AI-Powered Medical Diagnosis System",
-    category: "Deep Learning / Healthcare AI",
-    tools: ["Python", "TensorFlow", "CNN", "OpenCV", "Flask"],
-    desc: "Detects diseases from medical scans. Real-time predictions with AI visualization dashboard.",
-    metrics: "96% model accuracy",
-    image: "/images/project1.png",
-    github: "#",
-    live: "#"
-  },
-  {
-    name: "Enterprise NLP Intelligence Platform",
-    category: "NLP / Generative AI",
-    tools: ["Transformers", "Hugging Face", "LangChain", "OpenAI APIs", "PyTorch"],
-    desc: "AI summarization, semantic search, and chatbot integration for massive text datasets.",
-    metrics: "Sentiment analysis on 1M+ records",
-    image: "/images/project2.png",
-    github: "#",
-    live: "#"
-  },
-  {
-    name: "AI Financial Forecasting Engine",
-    category: "Machine Learning / Finance",
-    tools: ["XGBoost", "Scikit-learn", "Pandas", "Power BI"],
-    desc: "Predictive analytics, business intelligence dashboards, and risk analysis models.",
-    metrics: "Time-series forecasting",
-    image: "/images/project3.png",
-    github: "#",
-    live: "#"
-  },
-  {
-    name: "Autonomous Computer Vision System",
-    category: "Computer Vision / AI",
-    tools: ["YOLO", "OpenCV", "TensorFlow", "CUDA"],
-    desc: "Smart surveillance and edge AI optimization for real-time object detection.",
-    metrics: "High-speed inference",
-    image: "/images/project4.png",
-    github: "#",
-    live: "#"
-  },
-  {
-    name: "Generative AI Productivity Assistant",
-    category: "Generative AI / LLM",
-    tools: ["OpenAI API", "LangChain", "Vector Databases", "React", "FastAPI"],
-    desc: "AI document generation, context-aware chat, and intelligent workflow automation.",
-    metrics: "RAG pipeline integration",
-    image: "/images/project5.png",
-    github: "#",
-    live: "#"
+const generateFlowDiagram = (id: string) => {
+  if (id === "01") {
+    return `[User Prompt] ────> [Supervisor Agent (LangGraph Router)]
+                          │            ▲
+                          ▼            │ (Status & Thought Loops)
+                  [Agent Task Queue] ──┴──> [Celery Workers]
+                    ├─> Scholar Search Agent (Research & Citations)
+                    ├─> Synthesizer Agent (Multi-Modal Aggregator)
+                    └─> Code Execution Agent (Self-Correction Loop)`;
+  } else if (id === "02") {
+    return `[Ingestion Stream] ──> [PDF/OCR Markdown Parser] ──> [Semantic Segmenter]
+                                                          │
+  ┌───────────────────────────────────────────────────────┘
+  ▼
+[dense-sparse indexing] ─┬─> [Qdrant Vector DB] ──┐
+                         └─> [Elasticsearch] ────┼─> [RRF Blend] ──> [Cohere Rerank] ──> [LLM Context]`;
+  } else {
+    return `[DICOM Scan Upload] ──> [Image Preprocessing Gateway (Contrast/Hist)]
+                                  │
+                                  ▼
+                     [Triton Inference Server]
+                       ├──> ResNet-50 (Ensemble Classifier) ──┐
+                       └──> ViT Transformer (Saliency Map) ───┼─> [Grad-CAM Heatmap]
+                                                              └─> [AUC Anomaly Index]`;
   }
-];
+};
 
 const Work = () => {
+  const [selectedProject, setSelectedProject] = useState<ProjectData | null>(null);
+  const [activeTab, setActiveTab] = useState<"overview" | "architecture" | "challenges">("overview");
+
   useGSAP(() => {
     // Kill any existing trigger with this ID to prevent nested pin-spacers
     const existingTrigger = ScrollTrigger.getById("work");
@@ -73,21 +52,33 @@ const Work = () => {
       return workFlex.scrollWidth - workFlex.getBoundingClientRect().width;
     }
 
-    let timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: ".work-section",
-        start: "top top",
-        end: () => `+=${getTranslateX()}`, // Functional end for dynamic recalculation
-        scrub: true,
-        pin: true,
-        id: "work",
-        invalidateOnRefresh: true,
-      },
-    });
+    const mm = gsap.matchMedia();
 
-    timeline.to(".work-flex", {
-      x: () => -getTranslateX(), // Functional x for dynamic translation
-      ease: "none",
+    mm.add("(min-width: 1025px)", () => {
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: ".work-section",
+          start: "top top",
+          end: () => `+=${getTranslateX()}`, // Functional end for dynamic recalculation
+          scrub: true,
+          pin: true,
+          id: "work",
+          invalidateOnRefresh: true,
+        },
+      });
+
+      timeline.to(".work-flex", {
+        x: () => -getTranslateX(), // Functional x for dynamic translation
+        ease: "none",
+      });
+
+      return () => {
+        timeline.kill();
+        const trigger = ScrollTrigger.getById("work");
+        if (trigger) {
+          trigger.kill(true);
+        }
+      };
     });
 
     // Refresh ScrollTrigger when everything is loaded
@@ -105,44 +96,86 @@ const Work = () => {
     return () => {
       window.removeEventListener("load", handleLoad);
       clearTimeout(timer);
-      timeline.kill();
-      const trigger = ScrollTrigger.getById("work");
-      if (trigger) {
-        trigger.kill(true); // Force revert/cleanup of pinned element and spacer
-      }
+      mm.revert();
     };
   }, []);
+
+  const openDetails = (project: ProjectData) => {
+    setSelectedProject(project);
+    setActiveTab("overview");
+    document.body.style.overflow = "hidden"; // Prevent scrolling when modal is open
+  };
+
+  const closeDetails = () => {
+    setSelectedProject(null);
+    document.body.style.overflow = ""; // Re-enable scrolling
+  };
+
   return (
     <div className="work-section" id="work">
       <div className="work-container section-container">
         <h2>
-          My <span>Work</span>
+          Featured <span>Projects</span>
         </h2>
         <div className="work-flex">
-          {projects.map((project, index) => (
-            <div className="work-box premium-box" key={index}>
+          {projectsData.map((project) => (
+            <div className="work-box premium-box" key={project.id}>
               <div className="work-info">
                 <div className="work-title">
-                  <h3 className="project-number">0{index + 1}</h3>
-
+                  <h3 className="project-number">{project.id}</h3>
                   <div>
                     <h4>{project.name}</h4>
                     <p className="work-category">{project.category}</p>
                   </div>
                 </div>
                 
-                <p className="work-desc">{project.desc}</p>
+                <div className="project-highlight-section">
+                  <div className="highlight-label">Problem Statement:</div>
+                  <p className="project-statement-text">{project.problemStatement}</p>
+                </div>
+
+                <div className="project-highlight-section">
+                  <div className="highlight-label">Solution Summary:</div>
+                  <p className="project-statement-text">{project.solutionSummary}</p>
+                </div>
+
+                <div className="project-highlight-section">
+                  <div className="highlight-label">Architecture Highlights:</div>
+                  <ul className="project-card-list">
+                    {project.architectureHighlights.slice(0, 2).map((highlight, idx) => (
+                      <li key={idx}>{highlight}</li>
+                    ))}
+                  </ul>
+                </div>
+
                 <div className="work-metrics-badge">🎯 {project.metrics}</div>
 
                 <div className="work-tech-stack">
-                  {project.tools.map((tool, i) => (
+                  {project.tools.slice(0, 6).map((tool, i) => (
                     <span key={i} className="tech-badge">{tool}</span>
                   ))}
+                  {project.tools.length > 6 && (
+                    <span className="tech-badge" style={{ opacity: 0.7 }}>+{project.tools.length - 6} more</span>
+                  )}
                 </div>
 
                 <div className="work-links">
-                  <a href={project.github} target="_blank" rel="noreferrer" className="btn-secondary">GitHub</a>
-                  <a href={project.live} target="_blank" rel="noreferrer" className="btn-primary">Live Demo</a>
+                  <button 
+                    onClick={() => openDetails(project)} 
+                    className="btn-primary" 
+                    data-cursor="pointer"
+                  >
+                    View Details
+                  </button>
+                  <a 
+                    href={project.github} 
+                    target="_blank" 
+                    rel="noreferrer" 
+                    className="btn-secondary"
+                    data-cursor="pointer"
+                  >
+                    GitHub
+                  </a>
                 </div>
               </div>
               <WorkImage image={project.image} alt={project.name} link={project.live !== "#" ? project.live : undefined} />
@@ -150,6 +183,107 @@ const Work = () => {
           ))}
         </div>
       </div>
+
+      {/* Engineering Specifications Modal */}
+      {selectedProject && (
+        <div className="project-modal-overlay" onClick={closeDetails}>
+          <div className="project-modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close" onClick={closeDetails} aria-label="Close modal">&times;</button>
+            
+            <div className="modal-header">
+              <span className="modal-category">{selectedProject.category}</span>
+              <h2>{selectedProject.name}</h2>
+              <div className="modal-metrics">🎯 {selectedProject.metrics}</div>
+            </div>
+            
+            <div className="modal-body">
+              <div className="modal-sidebar">
+                <div className="modal-section-title">Technology Stack</div>
+                <div className="modal-tech-stack">
+                  {selectedProject.tools.map((tool, i) => (
+                    <span key={i} className="tech-badge">{tool}</span>
+                  ))}
+                </div>
+                
+                <div className="modal-section-title" style={{ marginTop: "30px" }}>Links</div>
+                <div className="modal-links">
+                  <a href={selectedProject.github} target="_blank" rel="noreferrer" className="btn-secondary" style={{ display: "block" }}>GitHub Repository</a>
+                </div>
+              </div>
+              
+              <div className="modal-main-content">
+                <div className="modal-tabs">
+                  <button 
+                    className={`tab-btn ${activeTab === "overview" ? "active" : ""}`} 
+                    onClick={() => setActiveTab("overview")}
+                  >
+                    Engineering Overview
+                  </button>
+                  <button 
+                    className={`tab-btn ${activeTab === "architecture" ? "active" : ""}`} 
+                    onClick={() => setActiveTab("architecture")}
+                  >
+                    System Architecture
+                  </button>
+                  <button 
+                    className={`tab-btn ${activeTab === "challenges" ? "active" : ""}`} 
+                    onClick={() => setActiveTab("challenges")}
+                  >
+                    Challenges & Solutions
+                  </button>
+                </div>
+                
+                <div className="tab-content">
+                  {activeTab === "overview" && (
+                    <div>
+                      <h3>Professional Description</h3>
+                      <p>{selectedProject.desc}</p>
+                      <h3 style={{ marginTop: "20px" }}>Engineering Overview</h3>
+                      <p>{selectedProject.engineeringOverview}</p>
+                      <h3 style={{ marginTop: "20px" }}>Key Features</h3>
+                      <ul className="modal-list">
+                        {selectedProject.keyFeatures.map((feat, i) => (
+                          <li key={i}>{feat}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  
+                  {activeTab === "architecture" && (
+                    <div>
+                      <h3>Architecture Summary</h3>
+                      <p>{selectedProject.architectureSummary}</p>
+                      <h3 style={{ marginTop: "20px" }}>Architecture Highlights</h3>
+                      <ul className="modal-list">
+                        {selectedProject.architectureHighlights.map((high, i) => (
+                          <li key={i}>{high}</li>
+                        ))}
+                      </ul>
+                      <h3 style={{ marginTop: "20px" }}>System Flow Diagram</h3>
+                      <pre className="architecture-diagram">
+                        {generateFlowDiagram(selectedProject.id)}
+                      </pre>
+                    </div>
+                  )}
+                  
+                  {activeTab === "challenges" && (
+                    <div>
+                      <h3>Engineering Challenges & Solutions</h3>
+                      {selectedProject.challenges.map((item, i) => (
+                        <div key={i} className="challenge-item">
+                          <div className="challenge-title">⚠️ Challenge {i + 1}: {item.challenge}</div>
+                          <div className="solution-title">✅ Solution Implemented:</div>
+                          <p className="solution-desc">{item.solution}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

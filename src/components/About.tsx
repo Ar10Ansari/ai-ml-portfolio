@@ -6,10 +6,23 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          I am an AI & Data Science student passionate about building intelligent systems and solving real-world problems using data. I have experience working with Machine Learning, Deep Learning, NLP, Data Analytics, and Generative AI technologies. I enjoy creating end-to-end AI projects and continuously improving my technical and problem-solving skills.
+          I am an AI & Machine Learning Engineer passionate about building high-performance, intelligent systems and deploying scalable enterprise solutions. I specialize in designing autonomous multi-agent orchestration frameworks, hybrid retrieval-augmented generation (RAG) platforms, and state-of-the-art computer vision diagnosis systems. With a strong academic background in Computer Science and Data Science, I bridge the gap between complex research and production-ready software systems.
         </p>
-        <div style={{ marginTop: "2rem", padding: "1rem", border: "1px solid rgba(255,255,255,0.2)", borderRadius: "8px", display: "inline-block", color: "#a5a5b4", fontWeight: 500, letterSpacing: "1px", textTransform: "uppercase", fontSize: "0.9rem" }}>
-          🚀 Open to AI/ML Internships and Entry-Level Roles
+        <div className="about-actions-container">
+          <div className="about-role-badge">
+            <span className="badge-pulse"></span>
+            Open to AI/ML Engineering & Research Roles
+          </div>
+          <a
+            href="/abdul_rehman_ansari_resume.pdf"
+            download="Abdul_Rehman_Ansari_Resume.pdf"
+            className="about-resume-btn"
+            target="_blank"
+            rel="noreferrer"
+            data-cursor="pointer"
+          >
+            Download Resume
+          </a>
         </div>
       </div>
     </div>

@@ -178,6 +178,9 @@
     padding-left: 10%;
     box-sizing: border-box;
   }
+  .career-info h4 {
+    width: auto !important;
+  }
   .career-timeline {
     left: 0%;
   }

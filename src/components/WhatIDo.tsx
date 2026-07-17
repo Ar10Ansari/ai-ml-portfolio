@@ -89,20 +89,20 @@ const WhatIDo = () => {
             <div className="what-content-in">
               <h3>AI & MACHINE LEARNING</h3>
               <p className="what-description">
-                Building intelligent systems and predictive models using Machine Learning, Deep Learning, TensorFlow, Scikit-learn, and Generative AI technologies. Experienced in CNNs, NLP pipelines, and AI-powered applications.
+                Building autonomous agent networks and high-throughput deep learning systems. Experienced in LangGraph workflows, multi-modal applications, and deploying PyTorch ensembles on Triton Inference Server.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
                 <div className="what-tags">Python</div>
+                <div className="what-tags">PyTorch</div>
+                <div className="what-tags">LangGraph</div>
+                <div className="what-tags">Triton Server</div>
                 <div className="what-tags">TensorFlow</div>
-                <div className="what-tags">Keras</div>
-                <div className="what-tags">Scikit-learn</div>
-                <div className="what-tags">Machine Learning</div>
-                <div className="what-tags">Deep Learning</div>
-                <div className="what-tags">CNN</div>
-                <div className="what-tags">RNN</div>
-                <div className="what-tags">NLP</div>
-                <div className="what-tags">Generative AI</div>
+                <div className="what-tags">Transformers</div>
+                <div className="what-tags">Docker</div>
+                <div className="what-tags">FastAPI</div>
+                <div className="what-tags">Computer Vision</div>
+                <div className="what-tags">Agentic AI</div>
               </div>
               <div className="what-arrow"></div>
             </div>
@@ -126,19 +126,20 @@ const WhatIDo = () => {
             </div>
             <div className="what-corner"></div>
             <div className="what-content-in">
-              <h3>DATA SCIENCE</h3>
+              <h3>DATA SCIENCE & RAG</h3>
               <p className="what-description">
-                Extracting insights from complex datasets through data analysis, visualization, and business intelligence dashboards using Python, SQL, Pandas, Power BI, Matplotlib, and advanced analytics techniques.
+                Architecting hybrid semantic search and retrieval-augmented generation (RAG) engines. Optimizing indexing workflows using Reciprocal Rank Fusion (RRF) and metadata filters.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
+                <div className="what-tags">LlamaIndex</div>
+                <div className="what-tags">Qdrant</div>
+                <div className="what-tags">Elasticsearch</div>
+                <div className="what-tags">SQL Databases</div>
                 <div className="what-tags">Pandas</div>
                 <div className="what-tags">NumPy</div>
-                <div className="what-tags">SQL</div>
+                <div className="what-tags">Cohere Rerank</div>
                 <div className="what-tags">Power BI</div>
-                <div className="what-tags">Data Visualization</div>
-                <div className="what-tags">Matplotlib</div>
-                <div className="what-tags">Seaborn</div>
               </div>
               <div className="what-arrow"></div>
             </div>
