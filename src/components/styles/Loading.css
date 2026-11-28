@@ -186,17 +186,19 @@
   z-index: 9999999999;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   box-sizing: border-box;
   padding: 20px 0px;
   left: 50%;
   transform: translateX(-50%);
   top: 0;
-  color: var(--backgroundColor);
+  color: #0b080c;
 }
 .loader-title {
   font-weight: 700;
   font-size: 14px;
   letter-spacing: 0.2px;
+  text-transform: uppercase;
 }
 @keyframes blink {
   0% {
@@ -223,6 +225,11 @@
   }
 }
 
+.loaderGame {
+  height: 40px;
+  display: flex;
+  align-items: center;
+}
 .loaderGame-container {
   width: 200px;
   transition: 0.3s;
@@ -230,7 +237,7 @@
   overflow: hidden;
   position: relative;
   transform: scale(0.4);
-  transform-origin: top right;
+  transform-origin: center right;
 }
 .loader-out .loaderGame-container {
   opacity: 0;

@@ -362,17 +362,17 @@
     opacity: 1;
   }
   .what-content {
-    padding: 30px;
+    padding: 25px 20px;
   }
   .what-content p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .what-noTouch:hover,
   .what-content-active {
-    padding: 10px 30px;
+    padding: 25px 20px;
   }
   .what-tags {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .what-noTouch:hover ~ .what-content,

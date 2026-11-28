@@ -99,18 +99,22 @@ body {
   margin-top: 50px;
   margin-bottom: 0;
   z-index: 1;
+  overflow: hidden;
 }
 
 .techstack-header {
   position: absolute;
   width: 100%;
-  top: 100px;
+  top: 70px;
   left: 0;
+  padding: 0 20px;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
   z-index: 10;
   pointer-events: none;
+  text-shadow: 0 4px 24px rgba(11, 8, 12, 0.95);
 }
 
 .techstack-header h2 {
@@ -143,5 +147,24 @@ body {
   }
   .techstack-subtitle {
     font-size: 14px;
+  }
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accentColor);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

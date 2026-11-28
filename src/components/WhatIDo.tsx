@@ -8,19 +8,20 @@ const WhatIDo = () => {
     containerRef.current[index] = el;
   };
   useEffect(() => {
+    const handlers: Array<{ el: HTMLDivElement; fn: () => void }> = [];
     if (ScrollTrigger.isTouch) {
       containerRef.current.forEach((container) => {
         if (container) {
           container.classList.remove("what-noTouch");
-          container.addEventListener("click", () => handleClick(container));
+          const fn = () => handleClick(container);
+          container.addEventListener("click", fn);
+          handlers.push({ el: container, fn });
         }
       });
     }
     return () => {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.removeEventListener("click", () => handleClick(container));
-        }
+      handlers.forEach(({ el, fn }) => {
+        el.removeEventListener("click", fn);
       });
     };
   }, []);
@@ -87,22 +88,22 @@ const WhatIDo = () => {
             <div className="what-corner"></div>
 
             <div className="what-content-in">
-              <h3>AI & MACHINE LEARNING</h3>
+              <h3>AI & GENERATIVE AI</h3>
               <p className="what-description">
-                Building intelligent systems and predictive models using Machine Learning, Deep Learning, TensorFlow, Scikit-learn, and Generative AI technologies. Experienced in CNNs, NLP pipelines, and AI-powered applications.
+                Building LLM applications, RAG pipelines, and generative image workflows with LangChain, LangGraph, and Python.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
                 <div className="what-tags">Python</div>
-                <div className="what-tags">TensorFlow</div>
-                <div className="what-tags">Keras</div>
-                <div className="what-tags">Scikit-learn</div>
-                <div className="what-tags">Machine Learning</div>
-                <div className="what-tags">Deep Learning</div>
-                <div className="what-tags">CNN</div>
-                <div className="what-tags">RNN</div>
-                <div className="what-tags">NLP</div>
+                <div className="what-tags">LangChain</div>
+                <div className="what-tags">LangGraph</div>
                 <div className="what-tags">Generative AI</div>
+                <div className="what-tags">LLM APIs</div>
+                <div className="what-tags">RAG</div>
+                <div className="what-tags">Prompt Engineering</div>
+                <div className="what-tags">NLP</div>
+                <div className="what-tags">Text Classification</div>
+                <div className="what-tags">NLTK</div>
               </div>
               <div className="what-arrow"></div>
             </div>
@@ -126,19 +127,23 @@ const WhatIDo = () => {
             </div>
             <div className="what-corner"></div>
             <div className="what-content-in">
-              <h3>DATA SCIENCE</h3>
+              <h3>FULL-STACK PRODUCT ENGINEERING</h3>
               <p className="what-description">
-                Extracting insights from complex datasets through data analysis, visualization, and business intelligence dashboards using Python, SQL, Pandas, Power BI, Matplotlib, and advanced analytics techniques.
+                Engineering production web apps with React, TypeScript, NestJS, PostgreSQL, Supabase, and cloud storage.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">Pandas</div>
-                <div className="what-tags">NumPy</div>
-                <div className="what-tags">SQL</div>
-                <div className="what-tags">Power BI</div>
-                <div className="what-tags">Data Visualization</div>
-                <div className="what-tags">Matplotlib</div>
-                <div className="what-tags">Seaborn</div>
+                <div className="what-tags">TypeScript</div>
+                <div className="what-tags">React</div>
+                <div className="what-tags">NestJS</div>
+                <div className="what-tags">Node.js</div>
+                <div className="what-tags">PostgreSQL</div>
+                <div className="what-tags">Supabase</div>
+                <div className="what-tags">Prisma</div>
+                <div className="what-tags">REST APIs</div>
+                <div className="what-tags">Authentication</div>
+                <div className="what-tags">Cloudflare R2</div>
+                <div className="what-tags">AWS S3</div>
               </div>
               <div className="what-arrow"></div>
             </div>

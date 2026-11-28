@@ -5,7 +5,7 @@ export class SplitText {
   words: HTMLElement[] = [];
 
   constructor(
-    target: any,
+    target: string | HTMLElement[] | HTMLElement | NodeList | (string | HTMLElement | Element)[],
     options?: { type?: string; linesClass?: string }
   ) {
     if (typeof target === "string") {

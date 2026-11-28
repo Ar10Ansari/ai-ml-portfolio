@@ -1,0 +1,130 @@
+.techstack-v2 {
+  width: var(--cWidth);
+  max-width: 1200px;
+  margin: 120px auto;
+  position: relative;
+  z-index: 9;
+  padding: 0 15px;
+  box-sizing: border-box;
+}
+
+.techstack-header-v2 {
+  margin-bottom: 60px;
+  text-align: left;
+}
+
+.techstack-header-v2 h2 {
+  font-size: clamp(32px, 5vw, 64px);
+  margin: 0;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #eae5ec;
+  line-height: 1.1;
+}
+
+.techstack-header-v2 h2 span {
+  color: var(--accentColor);
+  font-style: italic;
+}
+
+.techstack-subtitle-v2 {
+  font-size: clamp(14px, 1.5vw, 18px);
+  margin-top: 15px;
+  color: rgba(234, 229, 236, 0.5);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.skill-group-card {
+  border: 1px solid rgba(234, 229, 236, 0.08);
+  background: rgba(255, 255, 255, 0.01);
+  border-radius: 8px;
+  padding: 2.5rem;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.skill-group-card:hover {
+  border-color: rgba(194, 164, 255, 0.2);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.skill-group-card h3 {
+  font-size: 1.25rem;
+  margin: 0 0 1.5rem 0;
+  font-weight: 600;
+  color: #eae5ec;
+  letter-spacing: 0.5px;
+}
+
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.skill-badge-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.skill-badge {
+  font-family: "Geist", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: rgba(234, 229, 236, 0.75);
+  transition: color 0.2s ease, transform 0.2s ease;
+  position: relative;
+  padding-left: 1.25rem;
+  display: flex;
+  align-items: center;
+}
+
+.skill-badge::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  background-color: rgba(234, 229, 236, 0.3);
+  border-radius: 50%;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.skill-badge-wrapper:hover .skill-badge {
+  color: var(--accentColor);
+  transform: translateX(4px);
+}
+
+.skill-badge-wrapper:hover .skill-badge::before {
+  background-color: var(--accentColor);
+  transform: scale(1.5);
+}
+
+@media only screen and (max-width: 1024px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .techstack-v2 {
+    margin: 80px auto;
+  }
+  
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .skill-group-card {
+    padding: 1.75rem;
+  }
+}

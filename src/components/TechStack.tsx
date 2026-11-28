@@ -11,29 +11,73 @@ import {
   RapierRigidBody,
 } from "@react-three/rapier";
 
-const textureLoader = new THREE.TextureLoader();
+type TechItem = {
+  name: string;
+  url?: string;
+  accent?: string;
+  shortLabel?: string;
+};
 
-const techDetails = [
+const techDetails: TechItem[] = [
   { name: "Python", url: "/images/python.webp" },
-  { name: "TensorFlow", url: "/images/tensorflow.webp" },
-  { name: "PyTorch", url: "/images/pytorch.webp" },
-  { name: "Pandas", url: "/images/pandas.webp" },
-  { name: "Scikit-Learn", url: "/images/scikit.webp" },
-  { name: "Keras", url: "/images/keras.webp" },
-  { name: "NumPy", url: "/images/numpy.webp" },
-  { name: "SQL Databases", url: "/images/sql.webp" },
-  { name: "Power BI", url: "/images/powerbi.webp" },
-  { name: "React", url: "/images/react2.webp" },
-  { name: "Next.js", url: "/images/next2.webp" },
-  { name: "Node.js", url: "/images/node2.webp" },
-  { name: "Express.js", url: "/images/express.webp" },
-  { name: "MongoDB", url: "/images/mongo.webp" },
-  { name: "MySQL", url: "/images/mysql.webp" },
+  { name: "Generative AI", accent: "#7c3aed", shortLabel: "GenAI" },
+  { name: "LangChain", accent: "#1c3c3c", shortLabel: "LangChain" },
+  { name: "LangGraph", accent: "#2563eb", shortLabel: "LangGraph" },
+  { name: "RAG", accent: "#8b5cf6", shortLabel: "RAG" },
+  { name: "LLMs & APIs", accent: "#0f172a", shortLabel: "LLMs" },
+  { name: "Prompt Engineering", accent: "#9333ea", shortLabel: "Prompts" },
+  { name: "NLP & NLTK", accent: "#059669", shortLabel: "NLP" },
   { name: "TypeScript", url: "/images/typescript.webp" },
   { name: "JavaScript", url: "/images/javascript.webp" },
+  { name: "React", url: "/images/react2.webp" },
+  { name: "Node.js", url: "/images/node2.webp" },
+  { name: "NestJS", accent: "#e0234e", shortLabel: "NestJS" },
+  { name: "PostgreSQL", accent: "#336791", shortLabel: "Postgres" },
+  { name: "Supabase", accent: "#10b981", shortLabel: "Supabase" },
+  { name: "Prisma ORM", accent: "#1e293b", shortLabel: "Prisma" },
+  { name: "SQL", url: "/images/sql.webp" },
+  { name: "Tailwind CSS", accent: "#0284c7", shortLabel: "Tailwind" },
+  { name: "AWS S3", accent: "#d97706", shortLabel: "AWS S3" },
+  { name: "Cloudflare R2", accent: "#ea580c", shortLabel: "R2" },
 ];
 
-const textures = techDetails.map((tech) => textureLoader.load(tech.url));
+function createCanvasTexture(label: string, accent: string): THREE.CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1024;
+  canvas.height = 512;
+  const ctx = canvas.getContext("2d");
+
+  if (ctx) {
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Draw identical twin badge panels at 256 and 768 to match equirectangular webp textures
+    const centers = [256, 768];
+    centers.forEach((cx) => {
+      const cy = 256;
+      const boxW = 300;
+      const boxH = 190;
+      const radius = 34;
+
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.roundRect(cx - boxW / 2, cy - boxH / 2, boxW, boxH, radius);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      const fontSize = label.length > 8 ? 46 : label.length > 5 ? 54 : 64;
+      ctx.font = `700 ${fontSize}px Geist, Inter, system-ui, sans-serif`;
+      ctx.fillText(label, cx, cy);
+    });
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
 
 const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
 
@@ -42,6 +86,7 @@ const mouseState = { x: 0, y: 0 };
 
 type SphereProps = {
   vec?: THREE.Vector3;
+  targetCenter?: THREE.Vector3;
   scale: number;
   r?: typeof THREE.MathUtils.randFloatSpread;
   material: THREE.MeshPhysicalMaterial;
@@ -51,6 +96,7 @@ type SphereProps = {
 
 function SphereGeo({
   vec = new THREE.Vector3(),
+  targetCenter = new THREE.Vector3(0, -1.2, 0),
   scale,
   r = THREE.MathUtils.randFloatSpread,
   material,
@@ -60,10 +106,11 @@ function SphereGeo({
   const api = useRef<RapierRigidBody | null>(null);
 
   useFrame((_state, delta) => {
-    if (!isActive) return;
+    if (!isActive || !api.current) return;
     delta = Math.min(0.1, delta);
+    const pos = api.current.translation();
     const impulse = vec
-      .copy(api.current!.translation())
+      .set(pos.x - targetCenter.x, pos.y - targetCenter.y, pos.z - targetCenter.z)
       .normalize()
       .multiply(
         new THREE.Vector3(
@@ -73,7 +120,7 @@ function SphereGeo({
         )
       );
 
-    api.current?.applyImpulse(impulse, true);
+    api.current.applyImpulse(impulse, true);
   });
 
   return (
@@ -212,10 +259,30 @@ const TechStack = () => {
     const handleScroll = () => {
       const scrollY = window.scrollY || document.documentElement.scrollTop;
       const workEl = document.getElementById("work");
-      if (!workEl) return;
+      if (!workEl) {
+        if (canvasContainerRef.current) {
+          const top = canvasContainerRef.current.getBoundingClientRect().top;
+          setIsActive(top < window.innerHeight * 0.9);
+        }
+        return;
+      }
       const threshold = workEl.getBoundingClientRect().top;
       setIsActive(scrollY > threshold);
     };
+
+    handleScroll();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setIsActive(true);
+        }
+      },
+      { threshold: 0.05 }
+    );
+    if (canvasContainerRef.current) {
+      observer.observe(canvasContainerRef.current);
+    }
 
     document.querySelectorAll(".header a").forEach((elem) => {
       const element = elem as HTMLAnchorElement;
@@ -231,6 +298,7 @@ const TechStack = () => {
 
     window.addEventListener("scroll", handleScroll);
     return () => {
+      observer.disconnect();
       window.removeEventListener("scroll", handleScroll);
       document.removeEventListener("mousemove", handleMouseMove);
     };
@@ -244,10 +312,19 @@ const TechStack = () => {
 
     return [...Array(numSpheres)].map((_, i) => ({
       scale:
-        [0.4, 0.5, 0.6, 0.7, 0.8][Math.floor(Math.random() * 5)] *
-        (isMobile ? 0.75 : 0.95),
+        [0.4, 0.5, 0.6, 0.7, 0.8][i % 5] *
+        (isMobile ? 0.7 : 0.9),
       techIndex: i % baseCount,
     }));
+  }, []);
+
+  const textures = useMemo(() => {
+    const loader = new THREE.TextureLoader();
+    return techDetails.map((tech) =>
+      tech.url
+        ? loader.load(tech.url)
+        : createCanvasTexture(tech.shortLabel || tech.name, tech.accent || "#7c3aed")
+    );
   }, []);
 
   const materials = useMemo(() => {
@@ -264,10 +341,17 @@ const TechStack = () => {
           clearcoatRoughness: 0.1,
         })
     );
-  }, []);
+  }, [textures]);
+
+  useEffect(() => {
+    return () => {
+      textures.forEach((t) => t.dispose());
+      materials.forEach((m) => m.dispose());
+    };
+  }, [textures, materials]);
 
   return (
-    <div className="techstack" ref={canvasContainerRef}>
+    <div className="techstack" id="skills" ref={canvasContainerRef}>
       <div className="techstack-header">
         <h2>My Techstack</h2>
         <p className="techstack-subtitle" ref={subtitleRef}>
