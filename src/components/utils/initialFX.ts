@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { smoother } from "../Navbar";
 
 export function initialFX() {
+  gsap.ticker.lagSmoothing(0);
   document.body.style.overflowY = "auto";
   smoother.paused(false);
   document.getElementsByTagName("main")[0].classList.add("main-active");
@@ -81,6 +82,7 @@ export function initialFX() {
 }
 
 function LoopText(Text1: SplitText, Text2: SplitText) {
+  gsap.set(Text2.chars, { opacity: 0, y: 80 });
   const tl = gsap.timeline({ repeat: -1, repeatDelay: 1 });
   const delay = 4;
   const delay2 = delay * 2 + 1;
@@ -95,18 +97,20 @@ function LoopText(Text1: SplitText, Text2: SplitText) {
       y: 0,
       stagger: 0.1,
       delay: delay,
+      immediateRender: false,
     },
     0
   )
     .fromTo(
       Text1.chars,
-      { y: 80 },
+      { y: 80, opacity: 1 },
       {
         duration: 1.2,
         ease: "power3.inOut",
         y: 0,
         stagger: 0.1,
         delay: delay2,
+        immediateRender: false,
       },
       1
     )
@@ -119,6 +123,7 @@ function LoopText(Text1: SplitText, Text2: SplitText) {
         ease: "power3.inOut",
         stagger: 0.1,
         delay: delay,
+        immediateRender: false,
       },
       0
     )

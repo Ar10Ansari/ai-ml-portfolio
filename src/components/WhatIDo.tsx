@@ -8,19 +8,20 @@ const WhatIDo = () => {
     containerRef.current[index] = el;
   };
   useEffect(() => {
+    const handlers: Array<{ el: HTMLDivElement; fn: () => void }> = [];
     if (ScrollTrigger.isTouch) {
       containerRef.current.forEach((container) => {
         if (container) {
           container.classList.remove("what-noTouch");
-          container.addEventListener("click", () => handleClick(container));
+          const fn = () => handleClick(container);
+          container.addEventListener("click", fn);
+          handlers.push({ el: container, fn });
         }
       });
     }
     return () => {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.removeEventListener("click", () => handleClick(container));
-        }
+      handlers.forEach(({ el, fn }) => {
+        el.removeEventListener("click", fn);
       });
     };
   }, []);
@@ -89,7 +90,7 @@ const WhatIDo = () => {
             <div className="what-content-in">
               <h3>AI & GENERATIVE AI</h3>
               <p className="what-description">
-                Building AI-powered applications and LLM workflows using LangChain, LangGraph, and generative models. Experienced in prompt engineering, autonomous agents, text classification, and integrating model APIs into full-stack software.
+                Building LLM applications, RAG pipelines, and generative image workflows with LangChain, LangGraph, and Python.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
@@ -126,9 +127,9 @@ const WhatIDo = () => {
             </div>
             <div className="what-corner"></div>
             <div className="what-content-in">
-              <h3>FULL-STACK AI PRODUCTS</h3>
+              <h3>FULL-STACK PRODUCT ENGINEERING</h3>
               <p className="what-description">
-                Architecting production full-stack systems and retrieval-augmented generation (RAG) pipelines. Engineering modular NestJS backends, PostgreSQL/Supabase databases, Prisma ORM, and modern React user interfaces.
+                Engineering production web apps with React, TypeScript, NestJS, PostgreSQL, Supabase, and cloud storage.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
@@ -140,6 +141,7 @@ const WhatIDo = () => {
                 <div className="what-tags">Supabase</div>
                 <div className="what-tags">Prisma</div>
                 <div className="what-tags">REST APIs</div>
+                <div className="what-tags">Authentication</div>
                 <div className="what-tags">Cloudflare R2</div>
                 <div className="what-tags">AWS S3</div>
               </div>

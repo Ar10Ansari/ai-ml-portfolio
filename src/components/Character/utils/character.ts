@@ -22,6 +22,7 @@ const setCharacter = (
         loader.load(
           blobUrl,
           async (gltf) => {
+            URL.revokeObjectURL(blobUrl);
             character = gltf.scene;
             await renderer.compileAsync(character, camera, scene);
             character.traverse((child) => {
@@ -31,15 +32,19 @@ const setCharacter = (
                 child.frustumCulled = true;
               }
             });
-            resolve(gltf);
+            const footR = character.getObjectByName("footR");
+            const footL = character.getObjectByName("footL");
+            if (footR) footR.position.y = 3.36;
+            if (footL) footL.position.y = 3.36;
             setCharTimeline(character, camera);
             setAllTimeline();
-            character.getObjectByName("footR")!.position.y = 3.36;
-            character.getObjectByName("footL")!.position.y = 3.36;
             dracoLoader.dispose();
+            resolve(gltf);
           },
           undefined,
           (error) => {
+            URL.revokeObjectURL(blobUrl);
+            dracoLoader.dispose();
             console.error("Error loading GLTF model:", error);
             reject(error);
           }

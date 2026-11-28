@@ -6,7 +6,10 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          I'm a Computer Science graduate focused on building AI-powered applications and full-stack products. My work combines Generative AI, LLM integrations, backend development, modern frontend technologies, and database architecture. I've been developing practical applications using tools and frameworks such as LangChain, LangGraph, React, TypeScript, NestJS, PostgreSQL, and Supabase. My focus is on turning AI capabilities into useful applications—not just experimenting with models, but building the systems, APIs, interfaces, and infrastructure that make them usable.
+          I'm a CS grad building AI-powered products and real-world applications. Currently working on Aashvo and exploring Generative AI, LLMs, and new ways to build smarter software.
+          <br />
+          <br />
+          I like turning ideas into things that actually work.
         </p>
         <div className="about-actions-container">
           <div className="about-role-badge">

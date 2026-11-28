@@ -3,62 +3,27 @@ import WorkImage from "./WorkImage";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { projectsData, ProjectData } from "../data/projects";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const generateFlowDiagram = (id: string) => {
-  if (id === "01") {
-    return `[React 18 SPA] ──(Typed API Client + Token Refresh)──> [/api/v1 NestJS REST Monolith]
-                                                              │
-                    ┌─────────────────┬───────────────────────┼───────────────────────┐
-                    ▼                 ▼                       ▼                       ▼
-           [Auth: RS256 JWT]  [Connect Matching Engine]  [Tenancy & Disputes]   [Listings & Media]
-                    │                 │                       │                       │
-                    └─────────────────┴───────────────────────┼───────────────────────┘
-                                                              ▼
-                                            [Prisma ORM (34 Relational Models)]
-                                                              │
-                                     ┌────────────────────────┴────────────────────────┐
-                                     ▼                                                 ▼
-                [PostgreSQL 16 (Supabase Mumbai)]                     [Tiered Object Vaults]
-                ├─ GIN Indexes (Fast Full-Text)                       ├─ Cloudflare R2 (Public Photos)
-                ├─ CHECK Constraints & RLS Policies                   └─ Encrypted AWS S3 (KYC & Agreements)`;
-  } else if (id === "02") {
-    return `[Historical Text Corpus] ──> [Recursive Character Chunker (200-char overlap)]
-                                                        │
-                                                        ▼
-                                  [HuggingFace all-MiniLM-L6-v2 Embeddings]
-                                                        │
-                                                        ▼
-                                          [ChromaDB Vector Store (Local)]
-                                                        │
-[User Query] ──(Dense Similarity Search)────────────────┘
-                                                        │
-                                                        ▼
-                                         [Top-K Context Passages Retrieved]
-                                                        │
-                                                        ▼
-                           [Strict Grounding Prompt Template (Anti-Hallucination)]
-                                                        │
-                                                        ▼
-                                       [Ollama Mistral 7B (Local Inference)]
-                                                        │
-                                                        ▼
-                                  [Grounded Answer with Source Document Passages]`;
-  } else {
-    return `[Natural Language Vibe Input] ──> [OpenAI Text Embeddings] ──> [Dense Query Vector]
-                                                                           │
-                                                                           ▼
-[Product Catalog Metadata] ──> [Multi-Attribute Fusion] ──> [Embeddings] ──> [Cosine Similarity Matrix]
-                                                                           │
-                                                                           ▼
-                                                           [Rank-Ordered Recommendation List]
-                                                                           │
-                                                                           ▼
-                                                        [Benchmark Evaluation & Reflection Log]`;
-  }
+const generateFlowDiagram = () => {
+  return `[React 18 SPA] ──(Typed API Client + Token Refresh)──> [/api/v1 NestJS REST Monolith]
+                                                            │
+                  ┌─────────────────┬───────────────────────┼───────────────────────┐
+                  ▼                 ▼                       ▼                       ▼
+         [Auth: RS256 JWT]  [Connect Matching Engine]  [Tenancy & Disputes]   [Listings & Media]
+                  │                 │                       │                       │
+                  └─────────────────┴───────────────────────┼───────────────────────┘
+                                                            ▼
+                                          [Prisma ORM (34 Relational Models)]
+                                                            │
+                                   ┌────────────────────────┴────────────────────────┐
+                                   ▼                                                 ▼
+              [PostgreSQL 16 (Supabase Mumbai)]                     [Tiered Object Vaults]
+              ├─ GIN Indexes (Fast Full-Text)                       ├─ Cloudflare R2 (Public Photos)
+              ├─ CHECK Constraints & RLS Policies                   └─ Encrypted AWS S3 (KYC & Agreements)`;
 };
 
 const Work = () => {
@@ -75,12 +40,15 @@ const Work = () => {
     function getTranslateX() {
       const workFlex = document.querySelector(".work-flex") as HTMLElement;
       if (!workFlex) return 0;
-      return workFlex.scrollWidth - workFlex.getBoundingClientRect().width;
+      return Math.max(0, workFlex.scrollWidth - workFlex.getBoundingClientRect().width);
     }
 
     const mm = gsap.matchMedia();
 
     mm.add("(min-width: 1025px)", () => {
+      if (getTranslateX() <= 0) {
+        return () => {};
+      }
       const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: ".work-section",
@@ -137,66 +105,90 @@ const Work = () => {
     document.body.style.overflow = ""; // Re-enable scrolling
   };
 
+  useEffect(() => {
+    if (!selectedProject) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedProject(null);
+        document.body.style.overflow = "";
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [selectedProject]);
+
   return (
-    <div className="work-section" id="work">
+    <div className={`work-section ${projectsData.length === 1 ? "work-section-single" : ""}`} id="work">
       <div className="work-container section-container">
         <h2>
           Featured <span>Projects</span>
         </h2>
-        <div className="work-flex">
+        <div className={`work-flex ${projectsData.length === 1 ? "work-flex-single" : ""}`}>
           {projectsData.map((project) => (
             <div className="work-box premium-box" key={project.id}>
               <div className="work-info">
-                <div className="work-title">
-                  <h3 className="project-number">{project.id}</h3>
-                  <div>
-                    <h4>{project.name}</h4>
-                    <p className="work-category">{project.category}</p>
+                <div className="work-eyebrow">
+                  <span className="work-index">{project.id}</span>
+                  <span className="work-eyebrow-sep">/</span>
+                  <span className="work-category">{project.category}</span>
+                </div>
+
+                <h4 className="work-heading">{project.name}</h4>
+
+                <p className="work-desc">
+                  Pan-India shared-living marketplace across six cities with verified listings, itemized monthly costs, and deterministic 7-dimension flatmate matching.
+                </p>
+
+                <div className="work-stats">
+                  <div className="work-stat">
+                    <span className="work-stat-val">6 Cities</span>
+                    <span className="work-stat-lbl">Live Product</span>
+                  </div>
+                  <div className="work-stat">
+                    <span className="work-stat-val">34 Models</span>
+                    <span className="work-stat-lbl">PostgreSQL Schema</span>
+                  </div>
+                  <div className="work-stat">
+                    <span className="work-stat-val">7-Factor</span>
+                    <span className="work-stat-lbl">Matching Engine</span>
                   </div>
                 </div>
-                
-                <div className="project-highlight-section">
-                  <div className="highlight-label">Problem Statement:</div>
-                  <p className="project-statement-text">{project.problemStatement}</p>
-                </div>
-
-                <div className="project-highlight-section">
-                  <div className="highlight-label">Solution Summary:</div>
-                  <p className="project-statement-text">{project.solutionSummary}</p>
-                </div>
-
-                <div className="project-highlight-section">
-                  <div className="highlight-label">Architecture Highlights:</div>
-                  <ul className="project-card-list">
-                    {project.architectureHighlights.slice(0, 2).map((highlight, idx) => (
-                      <li key={idx}>{highlight}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="work-metrics-badge">🎯 {project.metrics}</div>
 
                 <div className="work-tech-stack">
-                  {project.tools.slice(0, 6).map((tool, i) => (
+                  {project.tools.slice(0, 5).map((tool, i) => (
                     <span key={i} className="tech-badge">{tool}</span>
                   ))}
-                  {project.tools.length > 6 && (
-                    <span className="tech-badge" style={{ opacity: 0.7 }}>+{project.tools.length - 6} more</span>
+                  {project.tools.length > 5 && (
+                    <span className="tech-badge tech-badge-more">+{project.tools.length - 5}</span>
                   )}
                 </div>
 
                 <div className="work-links">
-                  <button 
-                    onClick={() => openDetails(project)} 
-                    className="btn-primary" 
+                  <button
+                    onClick={() => openDetails(project)}
+                    className="btn-primary"
                     data-cursor="pointer"
                   >
                     View Details
                   </button>
-                  <a 
-                    href={project.github} 
-                    target="_blank" 
-                    rel="noreferrer" 
+                  {project.live && project.live !== "#" && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-secondary"
+                      data-cursor="pointer"
+                    >
+                      Live Product
+                    </a>
+                  )}
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noreferrer"
                     className="btn-secondary"
                     data-cursor="pointer"
                   >
@@ -212,13 +204,19 @@ const Work = () => {
 
       {/* Engineering Specifications Modal */}
       {selectedProject && (
-        <div className="project-modal-overlay" onClick={closeDetails}>
+        <div
+          className="project-modal-overlay"
+          onClick={closeDetails}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-project-title"
+        >
           <div className="project-modal-content" onClick={(e) => e.stopPropagation()}>
             <button className="modal-close" onClick={closeDetails} aria-label="Close modal">&times;</button>
             
             <div className="modal-header">
               <span className="modal-category">{selectedProject.category}</span>
-              <h2>{selectedProject.name}</h2>
+              <h2 id="modal-project-title">{selectedProject.name}</h2>
               <div className="modal-metrics">🎯 {selectedProject.metrics}</div>
             </div>
             
@@ -233,6 +231,9 @@ const Work = () => {
                 
                 <div className="modal-section-title" style={{ marginTop: "30px" }}>Links</div>
                 <div className="modal-links">
+                  {selectedProject.live && selectedProject.live !== "#" && (
+                    <a href={selectedProject.live} target="_blank" rel="noreferrer" className="btn-primary" style={{ display: "block" }}>Live Product</a>
+                  )}
                   <a href={selectedProject.github} target="_blank" rel="noreferrer" className="btn-secondary" style={{ display: "block" }}>GitHub Repository</a>
                 </div>
               </div>
@@ -287,7 +288,7 @@ const Work = () => {
                       </ul>
                       <h3 style={{ marginTop: "20px" }}>System Flow Diagram</h3>
                       <pre className="architecture-diagram">
-                        {generateFlowDiagram(selectedProject.id)}
+                        {generateFlowDiagram()}
                       </pre>
                     </div>
                   )}

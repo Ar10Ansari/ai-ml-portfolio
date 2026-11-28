@@ -1,8 +1,7 @@
-import { PropsWithChildren, useEffect, useState } from "react";
+import { lazy, PropsWithChildren, Suspense, useEffect, useState } from "react";
 import About from "./About";
 import Career from "./Career";
 import Contact from "./Contact";
-import Cursor from "./Cursor";
 import Landing from "./Landing";
 import Navbar from "./Navbar";
 import SocialIcons from "./SocialIcons";
@@ -10,7 +9,7 @@ import WhatIDo from "./WhatIDo";
 import Work from "./Work";
 import setSplitText from "./utils/splitText";
 
-import TechStack from "./TechStack";
+const TechStack = lazy(() => import("./TechStack"));
 
 const MainContainer = ({ children }: PropsWithChildren) => {
   const [isDesktopView, setIsDesktopView] = useState<boolean>(
@@ -31,7 +30,6 @@ const MainContainer = ({ children }: PropsWithChildren) => {
 
   return (
     <div className="container-main">
-      <Cursor />
       <Navbar />
       <SocialIcons />
       {isDesktopView && children}
@@ -43,7 +41,17 @@ const MainContainer = ({ children }: PropsWithChildren) => {
             <WhatIDo />
             <Career />
             <Work />
-            <TechStack />
+            <Suspense
+              fallback={
+                <div className="techstack" id="skills">
+                  <div className="techstack-header">
+                    <h2>My Techstack</h2>
+                  </div>
+                </div>
+              }
+            >
+              <TechStack />
+            </Suspense>
             <Contact />
           </div>
         </div>

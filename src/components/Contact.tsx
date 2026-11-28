@@ -22,9 +22,7 @@ const Contact = () => {
             </p>
             <h4>Location</h4>
             <p>
-              <a href="#" data-cursor="disable">
-                Lucknow, Uttar Pradesh, India
-              </a>
+              <span>Lucknow, Uttar Pradesh, India</span>
             </p>
           </div>
           <div className="contact-box">
@@ -32,6 +30,7 @@ const Contact = () => {
             <a
               href="https://github.com/Ar10Ansari"
               target="_blank"
+              rel="noreferrer"
               data-cursor="disable"
               className="contact-social"
             >
@@ -40,6 +39,7 @@ const Contact = () => {
             <a
               href="https://www.linkedin.com/in/abdul-rehmanansari/"
               target="_blank"
+              rel="noreferrer"
               data-cursor="disable"
               className="contact-social"
             >

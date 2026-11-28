@@ -1,14 +1,17 @@
 import * as THREE from "three";
   import gsap from "gsap";
   
-  export function setCharTimeline(
-    character: THREE.Object3D | null,
-    camera: THREE.PerspectiveCamera
-  ) {
-    let intensity = 0;
-    setInterval(() => {
-      intensity = Math.random();
-    }, 200);
+let lightFlickerInterval: ReturnType<typeof setInterval> | undefined;
+
+export function setCharTimeline(
+  character: THREE.Object3D | null,
+  camera: THREE.PerspectiveCamera
+) {
+  let intensity = 0;
+  clearInterval(lightFlickerInterval);
+  lightFlickerInterval = setInterval(() => {
+    intensity = Math.random();
+  }, 200);
     const tl1 = gsap.timeline({
       scrollTrigger: {
         trigger: ".landing-section",
@@ -76,7 +79,7 @@ import * as THREE from "three";
       if (character) {
         tl1
           .fromTo(character.rotation, { y: 0 }, { y: 0.7, duration: 1 }, 0)
-          .to(camera.position, { z: 22 }, 0)
+          .to(camera.position, { z: 28, y: 13.0 }, 0)
           .fromTo(".character-model", { x: 0 }, { x: "-25%", duration: 1 }, 0)
           .to(".landing-container", { opacity: 0, duration: 0.4 }, 0)
           .to(".landing-container", { y: "40%", duration: 0.8 }, 0)
@@ -90,10 +93,15 @@ import * as THREE from "three";
           )
           .to(".about-section", { y: "30%", duration: 6 }, 0)
           .to(".about-section", { opacity: 0, delay: 3, duration: 2 }, 0)
-          .fromTo(
+          .to(
             ".character-model",
-            { pointerEvents: "inherit" },
-            { pointerEvents: "none", x: "-12%", delay: 2, duration: 5 },
+            { x: "-12%", delay: 2, duration: 5 },
+            0
+          )
+          .fromTo(
+            ".character-hover",
+            { pointerEvents: "auto" },
+            { pointerEvents: "none", delay: 1, duration: 1 },
             0
           )
           .to(character.rotation, { y: 0.92, x: 0.12, delay: 3, duration: 3 }, 0);
@@ -159,9 +167,8 @@ import * as THREE from "three";
     const careerTimeline = gsap.timeline({
       scrollTrigger: {
         trigger: ".career-section",
-        start: "top 30%",
-        end: "100% center",
-        scrub: true,
+        start: "top 75%",
+        toggleActions: "play none none none",
         invalidateOnRefresh: true,
       },
     });
@@ -169,20 +176,19 @@ import * as THREE from "three";
       .fromTo(
         ".career-timeline",
         { maxHeight: "10%" },
-        { maxHeight: "100%", duration: 0.5 },
+        { maxHeight: "100%", duration: 0.8, ease: "power2.out" },
         0
       )
-  
       .fromTo(
         ".career-timeline",
         { opacity: 0 },
-        { opacity: 1, duration: 0.1 },
+        { opacity: 1, duration: 0.3 },
         0
       )
       .fromTo(
         ".career-info-box",
-        { opacity: 0 },
-        { opacity: 1, stagger: 0.1, duration: 0.5 },
+        { opacity: 0.85, y: 18 },
+        { opacity: 1, y: 0, stagger: 0.08, duration: 0.5, ease: "power2.out" },
         0
       )
       .fromTo(
@@ -195,20 +201,4 @@ import * as THREE from "three";
         },
         0
       );
-  
-    if (window.innerWidth > 1024) {
-      careerTimeline.fromTo(
-        ".career-section",
-        { y: 0 },
-        { y: "20%", duration: 0.5, delay: 0.2 },
-        0
-      );
-    } else {
-      careerTimeline.fromTo(
-        ".career-section",
-        { y: 0 },
-        { y: 0, duration: 0.5, delay: 0.2 },
-        0
-      );
-    }
   }
