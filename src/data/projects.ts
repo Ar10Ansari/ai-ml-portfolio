@@ -25,112 +25,112 @@ export interface ProjectData {
 export const projectsData: ProjectData[] = [
   {
     id: "01",
-    name: "Enterprise Multi-Agent AI Research Platform",
-    category: "Autonomous Agents / Distributed Systems",
-    tools: ["LangGraph", "Python", "FastAPI", "Celery", "Redis", "PostgreSQL", "OpenAI GPT-4o", "Docker"],
-    desc: "A decentralized multi-agent system orchestrating autonomous researchers to perform deep literature reviews, code generation, and multi-modal analysis with human-in-the-loop validation.",
-    problemStatement: "Traditional academic research and literature reviews are slow, manual, and prone to search gaps, while simple LLM systems suffer from hallucinations and lack self-correction.",
-    solutionSummary: "Built an autonomous multi-agent platform using LangGraph DAGs to coordinate specialized research, synthesis, and code execution agents with human-in-the-loop gates.",
-    metrics: "Sub-50ms State Synchronization | 94% Task Completion Rate",
+    name: "Aashvo: Shared Living & Flatmate Marketplace",
+    category: "Full-Stack Web Application / Live Product",
+    tools: ["React 18", "TypeScript", "NestJS 11", "PostgreSQL 16", "Supabase", "Prisma ORM", "Tailwind CSS", "Cloudflare R2", "AWS S3", "Render", "Vercel"],
+    desc: "A live Pan-India marketplace connecting users searching for verified flatmates, family stays, and direct-owner flats across six major cities with zero brokerage fees.",
+    problemStatement: "Finding suitable shared accommodation and compatible flatmates in urban centers involves fragmented listings, unclear monthly costs, and steep brokerage friction.",
+    solutionSummary: "Designed and built a live marketplace platform featuring verified listings, itemized monthly expenses, deterministic compatibility matching, and secure digital tenancy agreements.",
+    metrics: "Live Product in 6 Cities | 34 Prisma Models | Deterministic Matching",
     image: "/images/project2.png",
-    github: "https://github.com/Ar10Ansari/enterprise-multi-agent-ai-research-platform",
-    live: "#",
-    engineeringOverview: "Engineered an asynchronous, state-of-the-art multi-agent coordinator that manages complex, multi-step research loops. The platform decouples agent execution from the web server using a Celery task queue, ensuring long-running research jobs do not block HTTP request/response lifecycles. Real-time agent status and step-by-step thoughts are streamed to the frontend via Server-Sent Events (SSE).",
-    architectureSummary: "Features a hierarchical agent topology consisting of a Supervisor Agent and specialized worker agents (Search, Synthesizer, Code Exec, Reviewer). Agent state transitions are governed by a LangGraph workflow, using Redis as an transient cache and PostgreSQL for long-term session logs.",
+    github: "https://github.com/Ar10Ansari/aashvo",
+    live: "https://aashvo.vercel.app",
+    engineeringOverview: "Engineered a production-grade decoupled system. The frontend is a React 18 single-page application with TypeScript, Vite, and Tailwind CSS using a typed API client and automatic token refreshing. The backend is an independent NestJS 11 modular monolith on Node.js 22 with domain modules for auth, listings, connect matching, rental agreements, inspections, disputes, and reviews. Validated with class-validator and Zod; hardened with Helmet and rate limiting.",
+    architectureSummary: "Features a 34-model Prisma schema on PostgreSQL 16 (Supabase Mumbai) with CHECK constraints, GIN indexes, and row-level security. Public media is distributed through Cloudflare R2, while KYC documents and rental agreements reside in an encrypted private AWS S3 vault. Frontend is hosted on Vercel; NestJS API is deployed on Render (Singapore) with GitHub Actions CI.",
     architectureHighlights: [
-      "Decentralized State Machine using LangGraph directed acyclic graphs (DAGs).",
-      "Asynchronous Worker Pool managed via Celery and monitored with Flower.",
-      "Real-time event streaming using server-sent events (SSE) over HTTP/2.",
-      "Semantic Search Router utilizing dense vector embeddings to delegate queries."
+      "NestJS 11 Modular Monolith with domain-based modules under /api/v1.",
+      "RS256-signed JWT access tokens with pinned algorithm, 15-min expiry, rotating refresh tokens, and Argon2id.",
+      "Connect matching engine: Deterministic scoring across 7 weighted dimensions with plain-English explanation.",
+      "Dual Cloud Storage: Cloudflare R2 for public photos + private encrypted AWS S3 for KYC/agreements."
     ],
     keyFeatures: [
-      "Hierarchical Agent Supervision: Supervisor delegates tasks dynamically based on user prompt.",
-      "Human-in-the-Loop (HITL) Gateways: Pause agent execution for manual approval of critical steps.",
-      "Self-Correction & Reflection: Internal loop checks code execution errors and auto-refactors code.",
-      "Dynamic Tools Binding: Agents automatically select and bind tools (Google Scholar API, Python REPL, Vector Search)."
+      "Pan-India Marketplace: Covers flatmates, family stays, and entire direct-owner flats across 6 major cities.",
+      "Zero Brokerage & Itemized Costs: Complete transparency into rent, maintenance, and deposit breakdowns.",
+      "Deterministic Matching: Evaluates budget, location, lifestyle, food, sleep, move-in, and interests.",
+      "Mutual-Match Communication: Messaging unlocks only after a mutual match is confirmed."
     ],
     challenges: [
       {
-        challenge: "Managing execution state across distributed workers and preventing infinite loops in agent self-reflection cycles.",
-        solution: "Implemented a cycle-detector using step counter thresholds and a state recovery router in LangGraph. Distributed session states are serialized to Redis with optimistic locking to prevent race conditions during parallel worker executions."
+        challenge: "Authentication architecture and token management preventing signature confusion vulnerabilities.",
+        solution: "Implemented RS256-signed JWT access tokens with explicit algorithm pinning in NestJS passport strategies (blocking alg:none and HS256 confusion), 15-minute expiry, and rotating refresh tokens with Argon2id password hashing."
       },
       {
-        challenge: "High latency associated with sequential LLM calls causing API timeouts.",
-        solution: "Designed a parallel execution tree for non-dependent tasks using Python's asyncio gather framework and integrated pre-emptive streaming token generation."
+        challenge: "Maintaining strict relational integrity and security across complex tenancy and matching workflows.",
+        solution: "Structured a 34-model Prisma schema on PostgreSQL 16 (Supabase) with custom CHECK constraints, GIN indexes for fast full-text search, and Supabase Row-Level Security (RLS) policies."
       }
     ]
   },
   {
     id: "02",
-    name: "Enterprise RAG Knowledge Platform",
-    category: "Retrieval-Augmented Generation / Vector Search",
-    tools: ["LlamaIndex", "Qdrant", "Elasticsearch", "Python", "FastAPI", "Cohere Rerank", "React", "PostgreSQL"],
-    desc: "A secure, high-throughput hybrid RAG engine processing millions of corporate documents with source attribution, hybrid search, and strict authorization filters.",
-    problemStatement: "Enterprise document retrieval in high-volume, multi-format settings suffers from context loss, high LLM token costs, and insufficient security authorization filters.",
-    solutionSummary: "Developed a layout-aware hybrid RAG pipeline combining dense vector embeddings with sparse search via Reciprocal Rank Fusion, Cohere Rerank filtering, and metadata security routing.",
-    metrics: "40% Token Reduction | Sub-150ms Hybrid Retrieval Latency",
+    name: "AmbedkarGPT — RAG Question-Answering System",
+    category: "Retrieval-Augmented Generation / LangChain",
+    tools: ["Python", "LangChain", "ChromaDB", "HuggingFace MiniLM", "Ollama", "Mistral 7B"],
+    desc: "A functional Retrieval-Augmented Generation (RAG) Question-Answering platform grounded in historical text corpora using LangChain, ChromaDB, and local LLM inference.",
+    problemStatement: "Standard LLMs suffer from hallucinations and lack domain-specific grounded citations when queried on extensive document corpora.",
+    solutionSummary: "Built a functional RAG pipeline using LangChain to chunk and vectorize text corpora with HuggingFace MiniLM into ChromaDB, with grounded local inference via Ollama Mistral 7B.",
+    metrics: "100% Local Inference | Grounded Citations | Zero API Cost",
     image: "/images/project5.png",
-    github: "https://github.com/Ar10Ansari/enterprise-rag-knowledge-platform",
-    live: "#",
-    engineeringOverview: "Developed an ingestion pipeline featuring OCR and semantic-based document chunking. Standard fixed-sized chunking was replaced with an layout-aware structure that respects document logical sections (headers, lists). The retrieval pipeline merges dense vector embeddings from Qdrant with sparse TF-IDF indexes from Elasticsearch using Reciprocal Rank Fusion (RRF).",
-    architectureSummary: "A multi-layered ingestion, indexing, and querying system. Uses Cohere Rerank to filter and rank the top 5 most relevant chunks from 100+ raw retrieved chunks, reducing LLM context length and optimizing prompt token usage.",
+    github: "https://github.com/Ar10Ansari/AmbedkarGPT-Intern-Task",
+    live: "https://github.com/Ar10Ansari/AmbedkarGPT-Intern-Task",
+    engineeringOverview: "Constructed an end-to-end question answering pipeline using LangChain. Document text is ingested and split using recursive character chunking with strategic overlapping to preserve contextual continuity. Embeddings are generated using HuggingFace's all-MiniLM-L6-v2 model and stored in a persistent ChromaDB vector store. Query retrieval uses similarity scoring to fetch top-k passages, feeding a structured prompt template into a locally hosted Ollama Mistral 7B instance.",
+    architectureSummary: "Decoupled ingestion and query pipeline. The vector store functions as a local persistent knowledge base, enabling completely private, offline, cost-effective inference without leaking data to external cloud providers.",
     architectureHighlights: [
-      "Layout-Aware Semantic Chunking with custom Markdown/PDF parsing engines.",
-      "Reciprocal Rank Fusion (RRF) for blending vector and keyword search results.",
-      "Sentence-Window Retrieval retrieving narrow chunks with wider context windows.",
-      "Role-Based Access Control (RBAC) metadata filters integrated directly into Qdrant queries."
+      "LangChain RAG pipeline with custom prompt templates enforcing context grounding.",
+      "ChromaDB persistent vector storage for rapid similarity lookups.",
+      "HuggingFace all-MiniLM-L6-v2 embedding pipeline for compact 384-dimensional dense vectors.",
+      "Local Mistral 7B inference via Ollama, eliminating operational API fees."
     ],
     keyFeatures: [
-      "Dense-Sparse Hybrid Retrieval: Balances keyword matching with semantic understanding.",
-      "Automatic Source Attribution: Every assertion generated by the LLM is cited with document IDs and page ranges.",
-      "Query Expansion & Rewriting: Automatically translates ambiguous search terms into multiple search vectors.",
-      "Metadata-Driven Partitioning: Restricts information boundaries per user authorization level."
+      "Context-Grounded QA: LLM answers are strictly restricted to verified document excerpts.",
+      "Local & Private Execution: Runs completely on local hardware without sending queries to third parties.",
+      "Semantic Passage Retrieval: Accurately identifies relevant textual paragraphs despite keyword variations.",
+      "Extensible Knowledge Corpus: Easily ingests additional speeches, articles, or transcripts."
     ],
     challenges: [
       {
-        challenge: "Loss of context and 'lost in the middle' phenomena in LLM generations when injecting broad context files.",
-        solution: "Integrated a Cross-Encoder Cohere Rerank engine that scores semantic relevance, allowing the system to pass only top-scored contextual elements, cutting context window size and cost."
+        challenge: "Managing context chunk boundary fragmentation where semantic answers span across adjacent splits.",
+        solution: "Configured recursive character chunking with a 200-character sliding overlap and tuned chunk size to maintain semantic completeness across paragraph breaks."
       },
       {
-        challenge: "Slow indexing times for large PDF and DOCX uploads containing graphical structures.",
-        solution: "Built a distributed ingestion pipeline using multiprocessing and Celery workers, parsing documents in parallel and batch-uploading vector payloads to Qdrant."
+        challenge: "Preventing out-of-context hallucinations from the generative model when queries fall outside the corpus.",
+        solution: "Engineered strict system instructions with negative constraints instructing Mistral 7B to explicitly decline answering when sufficient context is absent from retrieved documents."
       }
     ]
   },
   {
     id: "03",
-    name: "Enterprise AI Medical Diagnosis System",
-    category: "Computer Vision / Deep Learning / Medical AI",
-    tools: ["PyTorch", "Vision Transformers (ViT)", "Triton Inference Server", "OpenCV", "Grad-CAM", "FastAPI", "Docker", "Ray"],
-    desc: "An FDA-aligned computer vision platform for real-time pathology classification and anomaly localization on MRI, CT, and X-ray scans with visual explainability maps.",
-    problemStatement: "Clinical diagnostic pipelines face high inference latencies and lack interpretability in machine learning pathology classifications, hindering radiologist trust.",
-    solutionSummary: "Engineered a computer vision classification system utilizing ResNet/ViT ensembles deployed on Triton Inference Server with dynamic batching and Grad-CAM saliency heatmaps for model transparency.",
-    metrics: "98.2% ROC-AUC | 34ms Model Inference Response Time",
+    name: "Vibe Matcher — AI Semantic Recommendation Engine",
+    category: "Semantic Vector Search / Embeddings",
+    tools: ["Python", "OpenAI Embeddings", "Vector Similarity", "Cosine Similarity", "Scikit-learn", "Pandas"],
+    desc: "An AI-powered product recommendation system that maps abstract user style 'vibes' to catalog products using OpenAI embeddings and cosine similarity search.",
+    problemStatement: "Traditional e-commerce keyword searches fail when users search with abstract aesthetic descriptions instead of concrete product names.",
+    solutionSummary: "Built a semantic vector matching engine that projects natural language vibes and product metadata into high-dimensional embedding space, calculating cosine distance for aesthetic ranking.",
+    metrics: "Semantic Intent Matching | Vector Similarity Search",
     image: "/images/project1.png",
-    github: "https://github.com/Ar10Ansari/enterprise-ai-medical-diagnosis-system",
-    live: "#",
-    engineeringOverview: "Built a medical imaging classifier leveraging an ensemble of ResNet-50 and Vision Transformers (ViT) trained on DICOM format assets. Deployed via Triton Inference Server to manage GPU allocations dynamically. Integrates Grad-CAM visual heatmaps directly on the frontend to display model attention, resolving black-box AI clinical limitations.",
-    architectureSummary: "Features an image preprocessing gateway (normalizing contrast/histogram equalization), Triton inference server routing with dynamic model execution batching, and a high-fidelity Grad-CAM heatmap overlay renderer.",
+    github: "https://github.com/Ar10Ansari/vibe-matcher",
+    live: "https://github.com/Ar10Ansari/vibe-matcher",
+    engineeringOverview: "Designed and implemented an AI fashion recommendation engine. The system transforms catalog attributes (colors, silhouettes, fabrics, occasions) into composite text representations, encodes them into high-dimensional vector embeddings via OpenAI models, and executes cosine similarity searches against user query vectors. Includes rigorous evaluation metrics and qualitative reflection logs.",
+    architectureSummary: "Pipeline structured around vector embedding ingestion, similarity ranking, threshold filtering, and comparative evaluation against baseline keyword search methods.",
     architectureHighlights: [
-      "Triton Inference Server Deployment with dynamic batching and model execution concurrency.",
-      "Explainable AI pipeline extracting Grad-CAM activations from final convolutional layers.",
-      "DICOM Metadata Parser extracting patient diagnostic metadata for tabular fusion.",
-      "Model compilation using NVIDIA TensorRT for accelerated floating-point execution."
+      "High-dimensional vector embedding generation from multi-attribute catalog metadata.",
+      "Cosine similarity matrix computation for instant rank-ordered nearest neighbors.",
+      "Evaluation framework assessing relevance scores across subjective test queries.",
+      "Reflective analysis comparing dense semantic retrieval against sparse lexical matching."
     ],
     keyFeatures: [
-      "Pathology Classification: Detects anomalies in X-ray, MRI, and CT scans with clinical accuracy metrics.",
-      "Saliency Heatmaps: Overlays interactive visual highlight layers on images mapping model attention zones.",
-      "DICOM Compliance: Direct ingestion and processing of standard medical imaging file types.",
-      "Tabular-Visual Fusion: Combines scan images with patient age, history, and metrics for ensemble predictions."
+      "Abstract Vibe Search: Translates non-technical descriptive moods into concrete catalog recommendations.",
+      "Similarity Scoring: Outputs normalized similarity confidence percentages for each candidate item.",
+      "Multi-Attribute Fusion: Blends visual aesthetic tags, item categories, and style cues.",
+      "Benchmark Comparison: Demonstrates superior recall on subjective queries compared to exact-match filtering."
     ],
     challenges: [
       {
-        challenge: "High inference latency (>250ms) on large medical scans limiting real-time usage during live operations.",
-        solution: "Converted models to TensorRT fp16 engines and deployed them on Triton Inference Server, enabling dynamic batching and hardware-accelerated memory sharing. Latency dropped to 34ms."
+        challenge: "Embedding drift where strong dominant keywords overwhelm subtle stylistic adjectives.",
+        solution: "Crafted prompt-engineered catalog descriptors emphasizing mood and atmosphere prior to vectorization, giving equal weight to aesthetic attributes."
       },
       {
-        challenge: "Explainability of medical predictions to build radiologist trust and meet diagnostic compliance.",
-        solution: "Engineered a custom Grad-CAM layer that hooks into the model's forward/backward passes on PyTorch, rendering the localized attention map as a high-contrast canvas overlay."
+        challenge: "Establishing evaluation criteria for subjective style matching where no ground-truth binary labels exist.",
+        solution: "Developed a rubric-based test suite with multi-tiered relevance scoring to quantitatively assess embedding precision across query categories."
       }
     ]
   }

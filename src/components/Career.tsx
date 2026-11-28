@@ -15,49 +15,49 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>AI/ML Engineer (Contract)</h4>
-                <h5>Freelance & Research Collaborations</h5>
+                <h4>Freelance AI Image Generation Specialist</h4>
+                <h5>Self-employed • E-commerce sellers on Meesho & Flipkart • Remote</h5>
               </div>
-              <h3>2026</h3>
+              <h3>Nov 2024 – Present</h3>
             </div>
             <p>
-              Architected Enterprise Multi-Agent Research platforms using LangGraph, Celery, and FastAPI. Optimised reciprocal rank fusion (RRF) queries in LlamaIndex & Qdrant, yielding a 40% LLM token reduction. Deployed PyTorch ViT/ResNet models on Triton Inference Server.
+              Produced AI-generated product imagery for Meesho and Flipkart sellers using generative image models and prompt engineering. Iteratively refined image styles and outputs to meet product presentation and marketplace requirements.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Data Science Collaborator</h4>
-                <h5>Sunday Bricks & Independent Projects</h5>
+                <h4>Full-Stack Developer (Aashvo)</h4>
+                <h5>Live Marketplace Product</h5>
               </div>
-              <h3>2025</h3>
+              <h3>2024 – 2025</h3>
             </div>
             <p>
-              Designed custom web scrapers, automated analytical pipelines, and built customer segmentation models. Designed databases and dashboard analytics for event management reporting.
+              Designed and developed a Pan-India shared-living marketplace with React, TypeScript, NestJS, PostgreSQL, Supabase, and Prisma. Implemented RS256 JWT auth with algorithm pinning, a 34-model schema, and a 7-dimension matching engine.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>B.Sc. in Computer Science</h4>
-                <h5>Savitribai Phule Pune University</h5>
+                <h4>Bachelor of Science in Computer Science</h4>
+                <h5>Savitribai Phule Pune University • Pune, India</h5>
               </div>
-              <h3>2024</h3>
+              <h3>Oct 2020 – Oct 2024</h3>
             </div>
             <p>
-              Graduated with a strong foundation in algorithm design, object-oriented programming, database management, and machine learning fundamentals.
+              Graduated with a Bachelor of Science (B.S.) in Computer Science, building foundational expertise in algorithm design, object-oriented software engineering, database management, and computer systems.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Senior Secondary – Science</h4>
-                <h5>Seth M. R. Jaipuria School Lucknow</h5>
+                <h4>Senior Secondary – Science (Class XII)</h4>
+                <h5>Seth M. R. Jaipuria School • Lucknow, India</h5>
               </div>
-              <h3>2020</h3>
+              <h3>Apr 2018 – Mar 2020</h3>
             </div>
             <p>
-              Completed senior secondary education focusing on mathematics, physics, and computer science.
+              Completed Class XII Senior Secondary Certificate in the Science Stream focusing on Mathematics, Physics, Chemistry, and Computer Science.
             </p>
           </div>
         </div>
@@ -74,37 +74,37 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Deep Learning Specialization</h4>
-                <h5>DeepLearning.AI</h5>
+                <h4>Data Science with Generative AI</h4>
+                <h5>PW Skills</h5>
               </div>
-              <h3>2024</h3>
+              <h3>Aug 2025 – Jul 2026</h3>
             </div>
             <p>
-              Comprehensive 5-course certification covering neural networks, deep learning tuning, structuring ML projects, convolutional networks (CNNs), and sequential models (RNNs, LSTMs, Transformers).
+              Comprehensive training covering machine learning foundations, deep learning, LLMs, prompt engineering, retrieval-augmented generation, and generative AI systems.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>TensorFlow Developer</h4>
-                <h5>Google / Coursera</h5>
-              </div>
-              <h3>2024</h3>
-            </div>
-            <p>
-              Hands-on validation of TensorFlow foundations, computer vision (CNNs), natural language processing (NLP), and time-series forecasting.
-            </p>
-          </div>
-          <div className="career-info-box">
-            <div className="career-info-in">
-              <div className="career-role">
-                <h4>Generative AI with LLMs</h4>
-                <h5>DeepLearning.AI & AWS</h5>
+                <h4>Generative AI for All</h4>
+                <h5>Industry Credential</h5>
               </div>
               <h3>2025</h3>
             </div>
             <p>
-              Deep dive into LLM lifecycle, fine-tuning techniques (PEFT/LoRA), reinforcement learning from human feedback (RLHF), and agent-driven architectures.
+              Foundational credential validating core concepts of Generative AI, transformer architectures, prompt design, and practical application workflows.
+            </p>
+          </div>
+          <div className="career-info-box">
+            <div className="career-info-in">
+              <div className="career-role">
+                <h4>Bachelor of Science in Computer Science</h4>
+                <h5>Savitribai Phule Pune University</h5>
+              </div>
+              <h3>2024</h3>
+            </div>
+            <p>
+              Accredited university degree establishing formal computational theory, relational database design, and software engineering qualifications.
             </p>
           </div>
         </div>

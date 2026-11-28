@@ -10,28 +10,54 @@ gsap.registerPlugin(ScrollTrigger);
 
 const generateFlowDiagram = (id: string) => {
   if (id === "01") {
-    return `[User Prompt] ────> [Supervisor Agent (LangGraph Router)]
-                          │            ▲
-                          ▼            │ (Status & Thought Loops)
-                  [Agent Task Queue] ──┴──> [Celery Workers]
-                    ├─> Scholar Search Agent (Research & Citations)
-                    ├─> Synthesizer Agent (Multi-Modal Aggregator)
-                    └─> Code Execution Agent (Self-Correction Loop)`;
+    return `[React 18 SPA] ──(Typed API Client + Token Refresh)──> [/api/v1 NestJS REST Monolith]
+                                                              │
+                    ┌─────────────────┬───────────────────────┼───────────────────────┐
+                    ▼                 ▼                       ▼                       ▼
+           [Auth: RS256 JWT]  [Connect Matching Engine]  [Tenancy & Disputes]   [Listings & Media]
+                    │                 │                       │                       │
+                    └─────────────────┴───────────────────────┼───────────────────────┘
+                                                              ▼
+                                            [Prisma ORM (34 Relational Models)]
+                                                              │
+                                     ┌────────────────────────┴────────────────────────┐
+                                     ▼                                                 ▼
+                [PostgreSQL 16 (Supabase Mumbai)]                     [Tiered Object Vaults]
+                ├─ GIN Indexes (Fast Full-Text)                       ├─ Cloudflare R2 (Public Photos)
+                ├─ CHECK Constraints & RLS Policies                   └─ Encrypted AWS S3 (KYC & Agreements)`;
   } else if (id === "02") {
-    return `[Ingestion Stream] ──> [PDF/OCR Markdown Parser] ──> [Semantic Segmenter]
-                                                          │
-  ┌───────────────────────────────────────────────────────┘
-  ▼
-[dense-sparse indexing] ─┬─> [Qdrant Vector DB] ──┐
-                         └─> [Elasticsearch] ────┼─> [RRF Blend] ──> [Cohere Rerank] ──> [LLM Context]`;
+    return `[Historical Text Corpus] ──> [Recursive Character Chunker (200-char overlap)]
+                                                        │
+                                                        ▼
+                                  [HuggingFace all-MiniLM-L6-v2 Embeddings]
+                                                        │
+                                                        ▼
+                                          [ChromaDB Vector Store (Local)]
+                                                        │
+[User Query] ──(Dense Similarity Search)────────────────┘
+                                                        │
+                                                        ▼
+                                         [Top-K Context Passages Retrieved]
+                                                        │
+                                                        ▼
+                           [Strict Grounding Prompt Template (Anti-Hallucination)]
+                                                        │
+                                                        ▼
+                                       [Ollama Mistral 7B (Local Inference)]
+                                                        │
+                                                        ▼
+                                  [Grounded Answer with Source Document Passages]`;
   } else {
-    return `[DICOM Scan Upload] ──> [Image Preprocessing Gateway (Contrast/Hist)]
-                                  │
-                                  ▼
-                     [Triton Inference Server]
-                       ├──> ResNet-50 (Ensemble Classifier) ──┐
-                       └──> ViT Transformer (Saliency Map) ───┼─> [Grad-CAM Heatmap]
-                                                              └─> [AUC Anomaly Index]`;
+    return `[Natural Language Vibe Input] ──> [OpenAI Text Embeddings] ──> [Dense Query Vector]
+                                                                           │
+                                                                           ▼
+[Product Catalog Metadata] ──> [Multi-Attribute Fusion] ──> [Embeddings] ──> [Cosine Similarity Matrix]
+                                                                           │
+                                                                           ▼
+                                                           [Rank-Ordered Recommendation List]
+                                                                           │
+                                                                           ▼
+                                                        [Benchmark Evaluation & Reflection Log]`;
   }
 };
 

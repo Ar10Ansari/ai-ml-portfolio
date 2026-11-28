@@ -7,40 +7,53 @@ gsap.registerPlugin(ScrollTrigger);
 
 const skillGroups = [
   {
-    category: "Artificial Intelligence & ML",
-    skills: [
-      "Artificial Intelligence",
-      "Machine Learning",
-      "Deep Learning",
-      "LLMs",
-      "RAG",
-      "LangGraph",
-      "PyTorch",
-      "TensorFlow"
-    ]
-  },
-  {
-    category: "Backend & Data Engineering",
+    category: "Artificial Intelligence & LLMs",
     skills: [
       "Python",
-      "FastAPI",
-      "PostgreSQL",
-      "SQL",
-      "Docker",
-      "AWS",
-      "Power BI"
+      "LangChain",
+      "LangGraph",
+      "Generative AI",
+      "LLMs & APIs",
+      "RAG",
+      "Prompt Engineering",
+      "NLP",
+      "Text Classification",
+      "NLTK",
+      "Model Evaluation"
     ]
   },
   {
-    category: "Languages & Tooling",
+    category: "Backend, Database & Security",
     skills: [
       "TypeScript",
-      "JavaScript",
+      "Node.js",
+      "NestJS",
+      "REST APIs",
+      "Prisma ORM",
+      "PostgreSQL",
+      "Supabase",
+      "SQL",
+      "JWT (RS256)",
+      "OAuth",
+      "Argon2id"
+    ]
+  },
+  {
+    category: "Frontend, Cloud & Engineering",
+    skills: [
       "React",
-      "Next.js",
+      "Vite",
+      "Tailwind CSS",
       "Git",
       "GitHub",
-      "CI/CD"
+      "GitHub Actions",
+      "Vercel",
+      "Render",
+      "AWS S3",
+      "Cloudflare R2",
+      "Claude",
+      "ChatGPT",
+      "Antigravity"
     ]
   }
 ];
@@ -81,7 +94,7 @@ const TechStack = () => {
       <div className="techstack-header-v2">
         <h2>Technical <span>Capabilities</span></h2>
         <p className="techstack-subtitle-v2">
-          Professional grouping of tools and engineering methodologies
+          Professional grouping of tools, frameworks, and engineering methodologies
         </p>
       </div>
 
